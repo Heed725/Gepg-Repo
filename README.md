@@ -12,6 +12,20 @@ Tanzania’s Government Electronic Payment Gateway (GePG). It covers onboarding,
 bill submission, control numbers, payment notifications, signed XML, cancellation,
 and reconciliation.
 
+## Disclaimer
+
+This independent, community-maintained guide is provided for education and
+integration testing. The GePG name and emblem are used for identification only.
+
+The examples refer to the public GePG API v3.0 and use synthetic data.
+For production, follow the current specification, endpoints, certificates, and
+test cases issued to your institution by the GePG onboarding team. If any
+guidance here is unclear or differs from your integration pack, consult the
+original documents and ask GePG support to confirm before proceeding. Keep live
+credentials, private keys, and payment data out of public repositories.
+
+[Official GePG documents](https://www.gepg.go.tz/documents/) · [GePG support](mailto:gepg.support@hazina.go.tz)
+
 - [Integration guide source](docs/index.html)
 - [Local setup and framework instructions](docs/examples/README.md)
 - [Download all sample code and XML](docs/gepg-code-examples.zip)
@@ -29,12 +43,7 @@ python -m http.server 8000 --directory docs
 To publish the guide with GitHub Pages, choose **Settings → Pages → Deploy from a branch**
 and select **main → /docs**.
 
-## Disclaimer and credits
-
-Use the current specification, endpoints, certificates, and test cases provided
-to your institution by the GePG onboarding team. The sample code and fixtures
-are for development and testing. If an example is unclear or differs from your
-integration pack, follow the original GePG documents and ask the GePG support team.
+## Credits
 
 The Tanzania Ministry of Finance publishes the GePG app emblem. See the [artwork
 credits](docs/assets/credits.txt). The [GePG Java project](https://github.com/zechtz/gepg-java)
