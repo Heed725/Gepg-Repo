@@ -12,6 +12,8 @@ Tanzania’s Government Electronic Payment Gateway (GePG). It covers onboarding,
 bill submission, control numbers, payment notifications, signed XML, cancellation,
 and reconciliation.
 
+**[Open the live GePG integration guide](https://heed725.github.io/Gepg-Repo/docs/)**
+
 ## Disclaimer
 
 This independent, community-maintained guide is provided for education and
