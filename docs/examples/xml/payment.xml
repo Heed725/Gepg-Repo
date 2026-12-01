@@ -1,0 +1,19 @@
+<gepgPmtSpInfo>
+  <PymtTrxInf>
+    <TrxId>DEMO-TRX-001</TrxId>
+    <SpCode>DEMO</SpCode>
+    <PayRefId>DEMO-PAY-001</PayRefId>
+    <BillId>DEMO-BILL-001</BillId>
+    <PayCtrNum>000000000001</PayCtrNum>
+    <BillAmt>1500.00</BillAmt>
+    <PaidAmt>1500.00</PaidAmt>
+    <BillPayOpt>3</BillPayOpt>
+    <CCy>TZS</CCy>
+    <TrxDtTm>2025-01-02T10:00:00</TrxDtTm>
+    <UsdPayChnl>DEMO</UsdPayChnl>
+    <PyrName>Sample Payer</PyrName>
+    <PspReceiptNumber>DEMO-RECEIPT-001</PspReceiptNumber>
+    <PspName>Demo PSP</PspName>
+    <CtrAccNum>0000000000</CtrAccNum>
+  </PymtTrxInf>
+</gepgPmtSpInfo>

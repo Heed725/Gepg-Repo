@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="28" viewBox="0 0 84 28" role="img" aria-label="Laravel">
+<rect x="1" y="1" width="82" height="26" rx="8" fill="#c93142"/>
+<circle cx="13" cy="14" r="3" fill="#fff" opacity=".8"/>
+<text x="23" y="18.5" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#fff">Laravel</text>
+</svg>

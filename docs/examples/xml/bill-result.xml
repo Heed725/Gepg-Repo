@@ -1,0 +1,8 @@
+<gepgBillSubResp>
+  <BillTrxInf>
+    <BillId>DEMO-BILL-001</BillId>
+    <TrxSts>GS</TrxSts>
+    <PayCntrNum>000000000001</PayCntrNum>
+    <TrxStsCode>7101</TrxStsCode>
+  </BillTrxInf>
+</gepgBillSubResp>

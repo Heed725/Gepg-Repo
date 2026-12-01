@@ -1,0 +1,7 @@
+<gepgSpReconcReq>
+  <SpReconReqId>900000000001</SpReconReqId>
+  <SpCode>DEMO</SpCode>
+  <SpSysId>DEMO-SYS</SpSysId>
+  <TnxDt>2025-01-02</TnxDt>
+  <ReconOpt>1</ReconOpt>
+</gepgSpReconcReq>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Independent Tanzania GePG integration guide with sample XML and code for Laravel, PHP, Python, and Django.">
+  <title>GePG Tanzania · Integration guide</title>
+  <link rel="icon" href="assets/gepg-tanzania-app-icon.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/examples.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="./"><img src="assets/gepg-tanzania-app-icon.png" alt="" width="34" height="34"> GePG Tanzania</a>
+      <nav aria-label="Primary">
+        <a href="#onboarding">Onboarding</a>
+        <a href="#api">API</a>
+        <a href="#examples">Examples</a>
+        <a href="#sources">Sources</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap intro">
+        <div>
+          <p class="eyebrow">Independent developer guide</p>
+          <h1>Integrate with Tanzania’s GePG</h1>
+          <p class="lede">Submit government bills, receive payment control numbers, verify payment notifications and reconcile collections.</p>
+          <div class="actions">
+            <a class="button" href="#examples">View sample code</a>
+            <a class="textlink" href="#sources">Official documents ↗</a>
+          </div>
+        </div>
+        <figure>
+          <img src="assets/gepg-tanzania-app-icon.png" width="160" height="160" alt="Government Electronic Payment Gateway emblem">
+          <figcaption>GePG Tanzania app emblem · Ministry of Finance</figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="wrap content">
+      <aside class="notice" aria-label="Disclaimer">
+        <strong>Independent reference.</strong> The public v3 API was issued in July 2018. Use the latest specification and test cases issued to your institution by the Ministry of Finance. If an example is unclear or differs from your integration pack, follow the original documents and contact GePG support.
+      </aside>
+
+      <section id="onboarding">
+        <h2>Onboarding</h2>
+        <p>GePG is Tanzania’s centralized government payments gateway. A service provider (SP) issues bills and accounts for collections. A payment service provider (PSP), such as a bank or mobile money operator, accepts payments and joins through a separate process. This guide focuses on the institution’s billing system.</p>
+        <ol class="steps">
+          <li><strong>Register the institution.</strong> Obtain the SP and administrator registration forms. Prepare revenue sources, collection centres, banking details and contacts for the responsible ICT staff. Institutions without a billing system can ask GePG about its supported portal onboarding.</li>
+          <li><strong>Obtain the UAT integration profile.</strong> Ask for the SP and system identifiers, sub-SP and GFS codes, service headers, endpoint URLs, network requirements, response codes and message schemas. Agree on the bill-result, payment and reconciliation callback URLs. Add online-payment advice only if your institution is enabled for it.</li>
+          <li><strong>Connect and exchange certificates.</strong> Set up the approved network path. The public v3 document describes VPN connectivity. Share your public certificate and obtain the GePG verification certificate through the onboarding channel. Store private signing keys securely.</li>
+          <li><strong>Submit results for approval.</strong> Test registration, correct and invalid bill submissions, delayed callbacks, duplicate deliveries, invalid signatures, payment-option boundaries and reconciliation. Present the results to GePG and switch to live configuration only after approval.</li>
+        </ol>
+        <p class="source-line"><a href="https://www.gepg.go.tz/faq/">GePG onboarding FAQ</a> · <a href="https://www.gepg.go.tz/wp-content/uploads/2019/02/GePG-Joining-Guideline.pdf">Joining guideline</a></p>
+      </section>
+
+      <section id="api">
+        <h2>API and message flow</h2>
+        <p>Send XML with <code>Content-Type: application/xml</code> and the assigned <code>Gepg-Com</code> and <code>Gepg-Code</code> values. Public v3 shows <code>default.sp.in</code> for <code>Gepg-Com</code>. Use the exact URLs you receive in onboarding. Paths below describe the public v3 interface.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Operation</th><th scope="col">Public v3 path or direction</th><th scope="col">Message and handling</th></tr></thead>
+            <tbody>
+              <tr><td>Submit bill</td><td><code>/api/bill/sigqrequest</code></td><td><code>gepgBillSubReq</code> → <code>gepgBillSubReqAck</code>. Keep the bill pending while GePG processes it.</td></tr>
+              <tr><td>Receive bill result</td><td>GePG → registered billing callback</td><td><code>gepgBillSubResp</code>. Match <code>BillId</code>, read <code>TrxSts</code> and status codes, and store <code>PayCntrNum</code> when issued. Confirm the ACK spelling in UAT. The v3 XML example uses <code>gepgBillSubRespAck</code>, while the heading uses <code>gepgBillSubResAck</code>.</td></tr>
+              <tr><td>Cancel bill</td><td><code>/api/bill/sigcancel_request</code></td><td><code>gepgBillCanclReq</code> → <code>gepgBillCanclResp</code>. Persist each outcome and handle any paid or unsettled cases with the institution’s procedures.</td></tr>
+              <tr><td>Receive payment</td><td>GePG → registered payment callback</td><td><code>gepgPmtSpInfo</code> → <code>gepgPmtSpInfoAck</code>. Match transaction and bill identifiers, control number, amount and currency. Handle installments and duplicates.</td></tr>
+              <tr><td>Reconcile</td><td><code>/api/reconciliations/sig_sp_qrequest</code></td><td>Send <code>gepgSpReconcReq</code> for the agreed date and option, then check <code>gepgSpReconcReqAck</code>. Confirm the field spellings in your UAT schema. Correlate <code>gepgSpReconcResp</code> by request ID and return <code>gepgSpReconcRespAck</code> after durable intake.</td></tr>
+              <tr><td>Online payments</td><td><code>/api/sp/paymentRequest</code><br><code>/api/sp/statusRequest</code></td><td>Optional hosted form redirect and status flow. Use the approved form-field and hash rules. Public v3 describes HMAC-SHA256 with a separately issued secret for the form, and RSA signatures for the XML messages. Track instant advice separately from the later payment posting and bank reconciliation.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Bill, receipt and payment are separate records</h3>
+        <p>Keep identifiers such as bill IDs and control numbers as strings. Use fixed-scale decimal amounts. Public v3 defines <code>BillPayOpt</code> 1 as one full payment at or above the amount, 2 as installments, and 3 as one exact payment. Use the issued code table for every operation. A receipt ACK such as <code>7101</code> tells the sender the message was received. Confirm the final bill or payment state from the applicable result and your reconciliation records.</p>
+        <h3>Sign and verify XML</h3>
+        <p>Sign the approved UTF-8 message fragment with the institution’s private key, Base64-encode the signature, and wrap the fragment and <code>gepgSignature</code> in <code>Gepg</code>. Verify incoming signed messages with the GePG public certificate before writing an inbox record. Confirm the exact signing bytes and ACK formats against UAT examples. Public v3 specifies <code>SHA1withRSA</code>. The local demo uses RSA with SHA-256 and a throwaway certificate. Require the exact approved algorithm in UAT and production.</p>
+        <p>Write verified callbacks to a durable inbox using database uniqueness constraints and return the approved ACK after commit. Use a worker to correlate the message against known bills, apply ledger entries once, and flag conflicting deliveries. Reconcile missing or delayed postings against GePG and bank records. Track transient network failures separately from API rejections and resolve ambiguous timeouts against the original bill ID before resending.</p>
+        <p class="source-line"><a href="https://www.gepg.go.tz/wp-content/uploads/2019/02/API-BillAndPaymentInformationPostingAPIv3.0.pdf">Bill and Payment Posting API v3.0, sections 1–7</a></p>
+      </section>
+
+      <section id="examples">
+        <h2>Code examples</h2>
+        <p>Start with the local signing and callback walkthrough. The examples include a verified callback inbox. Business validation and posting to your institution’s ledger belong in the billing application.</p>
+        <p><a class="button" href="gepg-code-examples.zip" download>Download all examples</a></p>
+        <div class="stack-grid">
+          <article>
+            <h3><img src="assets/laravel-sticker.svg" alt="Laravel"></h3>
+            <p>Install the service and config, run the inbox migration and register the POST routes. Use Laravel’s HTTP client for the raw XML bill request.</p>
+            <a href="examples/laravel/GepgController.php" download>Controller</a> · <a href="examples/laravel/routes.php" download>Routes</a> · <a href="examples/laravel/create_gepg_inbox.php" download>Migration</a> · <a href="examples/laravel/gepg.php" download>Config</a>
+          </article>
+          <article>
+            <h3><img src="assets/php-sticker.svg" alt="PHP"></h3>
+            <p>Use PHP OpenSSL for signatures, cURL for XML submission and PDO SQLite for the local callback inbox.</p>
+            <a href="examples/php/Gepg.php" download>Signing and callbacks</a> · <a href="examples/php/demo.php" download>CLI demo</a>
+          </article>
+          <article>
+            <h3><img src="assets/python-sticker.svg" alt="Python"></h3>
+            <p>Install the requirements and run the CLI to sign fixtures, send a UAT bill or validate a local callback.</p>
+            <a href="examples/python/gepg.py" download>Client</a> · <a href="examples/python/demo.py" download>CLI demo</a> · <a href="examples/python/requirements.txt" download>Requirements</a>
+          </article>
+          <article>
+            <h3><img src="assets/django-sticker.svg" alt="Django"></h3>
+            <p>Add the sample app to Django, migrate the inbox model and include the callback URLs. Use the Python client from a billing worker.</p>
+            <a href="examples/django/views.py" download>Views</a> · <a href="examples/django/models.py" download>Inbox model</a> · <a href="examples/django/urls.py" download>URLs</a>
+          </article>
+        </div>
+        <h3>Inspect a file</h3>
+        <label for="file">Sample source</label>
+        <select id="file">
+          <option value="examples/xml/bill.xml">XML · Bill request</option>
+          <option value="examples/xml/bill-result.xml">XML · Bill result</option>
+          <option value="examples/xml/payment.xml">XML · Payment notification</option>
+          <option value="examples/xml/cancellation.xml">XML · Cancellation</option>
+          <option value="examples/xml/reconciliation-request.xml">XML · Reconciliation request</option>
+          <option value="examples/xml/reconciliation-result.xml">XML · Reconciliation result</option>
+          <option value="examples/laravel/GepgController.php">Laravel · Controller</option>
+          <option value="examples/php/Gepg.php">PHP · Signing and callbacks</option>
+          <option value="examples/python/gepg.py">Python · Client</option>
+          <option value="examples/django/views.py">Django · Callback views</option>
+          <option value="examples/README.md">Setup instructions</option>
+        </select>
+        <button id="copy" type="button" disabled>Copy code</button>
+        <span id="feedback" aria-live="polite"></span>
+        <pre tabindex="0"><code id="source">Open the example links above or download the ZIP.</code></pre>
+      </section>
+
+      <section id="sources">
+        <h2>Official sources</h2>
+        <ul class="sources">
+          <li><a href="https://www.gepg.go.tz/documents/">GePG documents and forms</a><span>Registration forms, portal guides, SOP, reconciliation guide and regulations.</span></li>
+          <li><a href="https://www.gepg.go.tz/wp-content/uploads/2019/02/API-BillAndPaymentInformationPostingAPIv3.0.pdf">Public Bill and Payment Posting API v3.0</a><span>XML profiles, message flows, signing and status code appendix.</span></li>
+          <li><a href="https://www.gepg.go.tz/wp-content/uploads/2019/02/GePG-Joining-Guideline.pdf">GePG joining guideline</a><span>Onboarding for SPs and PSPs.</span></li>
+          <li><a href="https://www.gepg.go.tz/wp-content/uploads/2020/08/THE-PUBLIC-FINANCE-GOVERNMENT-e-PAYMENT-GATEWAY-REGULATIONS-2019.pdf">Public Finance GePG Regulations, 2019</a><span>Government publication. Check the latest instruments with the Ministry.</span></li>
+          <li><a href="https://www.gepg.go.tz/wp-content/uploads/2020/01/GePG-STANDARD-OPERATION-PROCEDURE-SOP-JAN-2020.pdf">Standard operating procedure</a><span>Operations, roles and escalation.</span></li>
+          <li><a href="https://www.gepg.go.tz/faq/">GePG FAQ and contact details</a><span>Onboarding, payment channels, control number and payment issues.</span></li>
+          <li><a href="https://www.gepg.go.tz/wp-content/uploads/2020/01/UPDATED_MWONGOZO-WA-NAMNA-YA-KUANDAA_-ANKARA_GePG-Final.pdf">Mwongozo wa ankara, malipo na risiti</a><span>Swahili billing, payment and receipt guide.</span></li>
+          <li><a href="https://mportal.ega.go.tz/application/3">GePG Tanzania in the government apps store</a><span>Payer app published by the Ministry of Finance.</span></li>
+        </ul>
+        <p>For institution integration questions contact <a href="mailto:gepg.support@hazina.go.tz">gepg.support@hazina.go.tz</a>.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap footer">
+    <a href="https://github.com/Heed725/Gepg-Repo">Source repository</a>
+    <a href="https://github.com/zechtz/gepg-java">GePG Java reference</a>
+    <a href="assets/credits.txt">Artwork credits</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,69 @@
+:root {
+  color-scheme: light;
+  --text: #192b26;
+  --muted: #465e53;
+  --accent: #145d46;
+  --line: #d3e2d9;
+  --soft: #edf5ee;
+  --paper: #fcfdfb;
+  font: 16px/1.6 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--text); background: var(--paper); }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: .14em; }
+a:focus-visible, button:focus-visible, select:focus-visible, pre:focus-visible { outline: 3px solid #0074a2; outline-offset: 3px; }
+.skip { position: absolute; transform: translateY(-150%); padding: .5rem; background: white; }
+.skip:focus { transform: none; }
+.wrap { width: min(1050px, calc(100% - 2.5rem)); margin-inline: auto; }
+.top { background: white; border-bottom: 1px solid var(--line); }
+.bar, nav, .brand, .actions, .footer { display: flex; align-items: center; gap: 1.15rem; flex-wrap: wrap; }
+.bar { justify-content: space-between; padding-block: .9rem; }
+.brand { gap: .55rem; font-weight: 750; text-decoration: none; }
+nav a { font-size: .92rem; color: var(--muted); text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+.hero { background: var(--soft); border-bottom: 1px solid var(--line); }
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2rem; padding-block: clamp(2.4rem, 8vw, 5.5rem); }
+.eyebrow { font-weight: 750; color: var(--accent); margin: 0 0 .65rem; }
+h1, h2, h3 { line-height: 1.12; color: #173a2f; }
+h1 { font-size: clamp(2.65rem, 7vw, 5.15rem); letter-spacing: -.06em; margin: 0; max-width: 13ch; }
+h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); margin: 0 0 .8rem; letter-spacing: -.04em; }
+h3 { font-size: 1.22rem; margin: 1.6rem 0 .55rem; }
+.lede { max-width: 55ch; color: var(--muted); font-size: 1.15rem; }
+figure { margin: 0; text-align: center; color: var(--muted); font-size: .77rem; }
+figure img { padding: .95rem; border-radius: 1.1rem; background: white; border: 1px solid var(--line); }
+.button, button { display: inline-block; font: inherit; font-weight: 650; color: white; background: var(--accent); border: 1px solid var(--accent); border-radius: .55rem; padding: .48rem .85rem; text-decoration: none; }
+button:not(:disabled) { cursor: pointer; }
+button:disabled { opacity: .6; }
+.content { padding-block: 1.75rem 3rem; }
+.notice { padding: 1rem 1.15rem; border: 1px solid #e6dbad; border-left: 4px solid #bd8f15; border-radius: .5rem; background: #fffaf0; }
+section[id] { padding-block: 2.3rem; border-bottom: 1px solid var(--line); }
+.steps { padding-left: 1.35rem; }
+.steps li { padding: .35rem 0 .35rem .25rem; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: .65rem; }
+table { width: 100%; border-collapse: collapse; background: white; }
+th, td { padding: .75rem; text-align: left; vertical-align: top; }
+th { background: var(--soft); }
+td { border-top: 1px solid var(--line); }
+td:first-child { font-weight: 680; min-width: 8rem; }
+code { font: .9em/1.5 ui-monospace, monospace; overflow-wrap: anywhere; }
+.stack-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+article { padding: 1rem; border: 1px solid var(--line); background: white; border-radius: .65rem; }
+article h3 { margin: 0; }
+article p { margin-block: .35rem .6rem; }
+select { font: inherit; color: var(--text); padding: .48rem; border: 1px solid #9ab0a5; border-radius: .45rem; background: white; max-width: 100%; }
+label { display: block; margin-bottom: .35rem; }
+pre { max-height: 28rem; overflow: auto; padding: 1rem; background: #172a24; color: #f0f9f1; border-radius: .65rem; }
+.sources { padding-left: 1.25rem; }
+.sources li { margin-block: .6rem; }
+.sources span { display: block; color: var(--muted); }
+.source-line, .footer { font-size: .92rem; }
+.footer { padding-bottom: 2rem; }
+@media (max-width: 640px) {
+  .intro, .stack-grid { grid-template-columns: 1fr; }
+  figure { text-align: left; }
+  figure img { width: 90px; height: 90px; padding: .45rem; }
+  .bar, nav { gap: .7rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

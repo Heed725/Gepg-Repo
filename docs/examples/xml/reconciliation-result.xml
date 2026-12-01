@@ -1,0 +1,19 @@
+<gepgSpReconcResp>
+  <ReconcBatchInfo>
+    <SpReconcReqId>900000000001</SpReconcReqId>
+    <SpCode>DEMO</SpCode>
+    <SpName>Demo institution</SpName>
+    <ReconcStsCode>DEMO</ReconcStsCode>
+  </ReconcBatchInfo>
+  <ReconcTrans>
+    <ReconcTrxInf>
+      <SpBillId>DEMO-BILL-001</SpBillId>
+      <BillCtrNum>000000000001</BillCtrNum>
+      <pspTrxId>DEMO-TRX-001</pspTrxId>
+      <PaidAmt>1500.00</PaidAmt>
+      <CCy>TZS</CCy>
+      <PayRefId>DEMO-PAY-001</PayRefId>
+      <TrxDtTm>2025-01-02T10:00:00</TrxDtTm>
+    </ReconcTrxInf>
+  </ReconcTrans>
+</gepgSpReconcResp>

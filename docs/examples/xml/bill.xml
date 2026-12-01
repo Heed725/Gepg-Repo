@@ -1,0 +1,32 @@
+<gepgBillSubReq>
+  <BillHdr>
+    <SpCode>DEMO</SpCode>
+    <RtrRespFlg>true</RtrRespFlg>
+  </BillHdr>
+  <BillTrxInf>
+    <BillId>DEMO-BILL-001</BillId>
+    <SubSpCode>9999</SubSpCode>
+    <SpSysId>DEMO-SYS</SpSysId>
+    <BillAmt>1500.00</BillAmt>
+    <MiscAmt>0.00</MiscAmt>
+    <BillExprDt>2030-01-31T23:59:59</BillExprDt>
+    <PyrId>DEMO-PAYER</PyrId>
+    <PyrName>Sample Payer</PyrName>
+    <BillDesc>Example application fee</BillDesc>
+    <BillGenDt>2025-01-01T10:00:00</BillGenDt>
+    <Ccy>TZS</Ccy>
+    <BillEqvAmt>1500.00</BillEqvAmt>
+    <RemFlag>false</RemFlag>
+    <BillPayOpt>3</BillPayOpt>
+    <BillItems>
+      <BillItem>
+        <BillItemRef>DEMO-ITEM-01</BillItemRef>
+        <UseItemRefOnPay>N</UseItemRefOnPay>
+        <BillItemAmt>1500.00</BillItemAmt>
+        <BillItemEqvAmt>1500.00</BillItemEqvAmt>
+        <BillItemMiscAmt>0.00</BillItemMiscAmt>
+        <GfsCode>000000</GfsCode>
+      </BillItem>
+    </BillItems>
+  </BillTrxInf>
+</gepgBillSubReq>
